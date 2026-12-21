@@ -1,9 +1,11 @@
 Family Bank app: website update
 ===============================
 
-1. Upload family/bank_app_api.php into the "family" folder of your site
-   (the folder that has family_bank.php and lib.php).
-   If you run both godskingdomnow.com and golgothabridge.com, put it on both.
+1. Upload family/bank_app_api.php into the "family" folder of the qeholia.org site
+   (the folder that has family_bank.php and lib.php). The app talks only to
+   qeholia.org/family/, so godskingdomnow.com and golgothabridge.com don't need it.
+   Note: the qeholia.org site must share the same database as the Family Bank
+   page it reads, since the app and the website show the same data.
 
 2. That's all. There is no SQL to import. The first time someone signs in
    from the app, it creates two small tables:
@@ -16,5 +18,5 @@ It changes no existing file. Parents can make changes; other family members
 can only look. Each family sees only its own children.
 
 To check it's installed, open
-  https://www.godskingdomnow.com/family/bank_app_api.php
+  https://qeholia.org/family/bank_app_api.php
 in a browser. It should say {"ok":false,"error":"Use the Family Bank app."}

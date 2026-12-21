@@ -33,7 +33,9 @@ data class Session(
     val canAdd get() = !signedIn || isParent
 
     companion object {
-        const val DEFAULT_BASE_URL = "https://www.godskingdomnow.com/family/"
+        const val DEFAULT_BASE_URL = "https://qeholia.org/family/"
+        /** The address older builds saved; phones still on it move to the default. */
+        const val OLD_BASE_URL = "https://www.godskingdomnow.com/family/"
     }
 }
 
@@ -68,7 +70,9 @@ class SessionStore(private val context: Context) {
     }
 
     private fun Preferences.toSession() = Session(
-        baseUrl = this[K.baseUrl] ?: Session.DEFAULT_BASE_URL,
+        baseUrl = this[K.baseUrl].let {
+            if (it.isNullOrEmpty() || it == Session.OLD_BASE_URL) Session.DEFAULT_BASE_URL else it
+        },
         token = this[K.token] ?: "",
         username = this[K.username] ?: "",
         displayName = this[K.displayName] ?: "",

@@ -36,7 +36,7 @@ Sign in on the **Family sync** screen (person icon, top right) with your Family 
 - The phone gets its own sign-in key. The website saves only a hashed copy. The key ends when you sign out, change your password, or don't open the app for 180 days.
 - Signing out takes the family's children off the phone (they stay on the website). Children kept only on the phone stay.
 
-To use a different site, tap "Use a different website address" on the sign-in screen. The default is `https://www.godskingdomnow.com/family/`.
+To use a different site, tap "Use a different website address" on the sign-in screen. The default is `https://qeholia.org/family/`.
 
 ### Website update (needed for sync)
 
